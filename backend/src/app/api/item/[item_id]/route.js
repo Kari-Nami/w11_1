@@ -39,10 +39,26 @@ export async function DELETE(request, { params }) {
     const client = await getClientPromise();
     const db = client.db(process.env.DB_NAME);
 
-    const deleteResult = await db.collection("item")
-      .deleteOne({ _id: new ObjectId(item_id) });
+    const storedItem = await db.collection("item").findOne({ _id: new ObjectId(item_id) });
 
-    return successResponse({ message: "Delete Success" }, 201);
+    if (storedItem) {
+      const newItem = {
+        name: storedItem.name,
+        price: storedItem.price,
+        amount: storedItem.amount,
+        category: storedItem.category,
+        status: "DELETED"
+      }
+
+      const updatedResult = await db.collection("item")
+        .updateOne({ _id: new ObjectId(item_id) }, { $set: newItem });
+
+      return successResponse({ message: "Delete Success" }, 201);
+    }
+
+    else {
+      return errorResponse({ message: "Item not found" }, 400);
+    }
   }
 
   catch (error) {
