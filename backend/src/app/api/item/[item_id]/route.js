@@ -68,6 +68,7 @@ export async function PUT(request, { params }) {
       storedItem.price = data.price;
       storedItem.amount = data.amount;
       storedItem.category = data.category;
+      storedItem.status = data.status;
 
       const updatedResult = await db.collection("item")
         .updateOne({ _id: new ObjectId(item_id) }, { $set: storedItem });

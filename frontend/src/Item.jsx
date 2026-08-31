@@ -94,6 +94,7 @@ export default function Item() {
       category: category,
       price: price,
       amount: amount,
+      status: "ACTIVE"
     };
 
     const addItemResult = await fetch(`${API_URL}/api/item`, {

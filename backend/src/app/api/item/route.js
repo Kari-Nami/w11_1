@@ -21,10 +21,12 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     const data = await request.json();
+
     const name = data.name;
     const category = data.category;
     const price = data.price;
     const amount = data.amount;
+    const status = data.status;
 
     const client = await getClientPromise();
     const db = client.db(process.env.DB_NAME);
@@ -34,6 +36,7 @@ export async function POST(request) {
       category: category,
       price: price,
       amount: amount,
+      status: status
     });
 
     return successResponse(
