@@ -7,7 +7,7 @@ export async function GET(request) {
   try {
     const client = await getClientPromise();
     const db = client.db(process.env.DB_NAME);
-    const itemList = await db.collection("item").find({}).toArray();
+    const itemList = await db.collection("item").find({ status: "ACTIVE" }).toArray();
 
     return successResponse({ itemList }, 201);
   }
